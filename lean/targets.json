@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191258-4749-DalfoFiolReyesThreeQuarterConjecture24",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$, set\n$$\nN=k^2+4k-2,\\qquad a=1,\\qquad b=-k-4,\\qquad\nu=(k+2,1-k),\\qquad v=(2,k).\n$$\nTake the steps $a,b$ modulo $N$. Does the lattice $\\mathbb{Z}u+\\mathbb{Z}v$ give a fundamental tile of the degree-two three-quarters circulant digraph $TQ(N,a,b)$ of sector diameter exactly $k$?\n\nIn lattice terms, the claim is that the determinant of the two columns $u,v$ is $N$ and their integer span is the kernel of $(x,y)\\mapsto xa+yb\\bmod N$. Every residue must be reachable from $0$ within $k$ steps in the three sectors, and at least one residue must be unreachable within $k-1$ steps. The steps and the out-neighbour sets must meet the degree-two convention above.",
+          "title": "Dalfó–Fiol–Reyes Conjecture 2.4 on three-quarters circulant digraphs",
+          "value": "The conjecture proposes a single explicit lattice and generator pair for each positive sector diameter. It connects a periodic tiling to the exact diameter of the associated cyclic digraph."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 1$，令\n$$\nN=k^2+4k-2,\\qquad a=1,\\qquad b=-k-4,\\qquad\nu=(k+2,1-k),\\qquad v=(2,k).\n$$\n步长 $a,b$ 按模 $N$ 取值。格 $\\mathbb{Z}u+\\mathbb{Z}v$ 是否给出二出度四分之三循环有向图 $TQ(N,a,b)$ 的基本砖块，并使其扇区直径恰为 $k$？\n\n用格来表述，猜想要求以 $u,v$ 为列的行列式等于 $N$，且它们的整数张成恰为映射 $(x,y)\\mapsto xa+yb\\bmod N$ 的核。每个剩余类都须能从 $0$ 出发，在上述三个扇区之一内用至多 $k$ 步到达，并且至少有一个剩余类无法在这三个扇区之一内用至多 $k-1$ 步到达。步长和出邻点集还须满足上述二出度约定。",
+          "title": "Dalfó–Fiol–Reyes 关于四分之三循环有向图的猜想 2.4",
+          "value": "该猜想为每个正扇区直径指定一组显式格和步长，将周期铺砌与对应循环有向图的精确直径联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "C. Dalfó",
+          "M. A. Fiol",
+          "M. A. Reyes"
+        ],
+        "locator": "arXiv:2609.33718v1. Section 2, Conjecture 2.4 and the lattice congruences on printed and PDF p. 10. See the graph conventions on pp. 2–4, the sector distance on pp. 4–5, and the lattice interpretation on pp. 6–7. Figure 7(b) on p. 14 depicts the two columns.",
+        "path": "README.md",
+        "prior_credit": "C. Dalfó, M. A. Fiol and M. A. Reyes posed Conjecture 2.4 and derived the determinant and step formulas on p. 10. The cited TrureTuring formalization by lexa-ms refutes the degree-two statement at k = 1. It also proves the lattice and sector assertions for every k ≥ 1 and the degree-two condition for every k ≥ 2.",
+        "revision": "47818547b7a7cc2bcc152ebd53a781148d8e2c3c",
+        "sha256": "ed746de1cd7f54cca84aec6632c9a324ee8fd90a6bf6acff38a9b66480ac33a6"
+      },
+      "state": "preparing",
+      "target_digest": "a9036cccc6472e5659d6b44e8db403456604753f2ee7da1212c69f57c47adb37"
+    }
+  }
 }
