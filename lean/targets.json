@@ -32,9 +32,9 @@
         ],
         "locator": "arXiv:2609.33718v1. Section 2, Conjecture 2.4 and the lattice congruences on printed and PDF p. 10. See the graph conventions on pp. 2–4, the sector distance on pp. 4–5, and the lattice interpretation on pp. 6–7. Figure 7(b) on p. 14 depicts the two columns.",
         "path": "README.md",
-        "prior_credit": "C. Dalfó, M. A. Fiol and M. A. Reyes posed Conjecture 2.4 and derived the determinant and step formulas on p. 10. The cited TrureTuring formalization by lexa-ms refutes the degree-two statement at k = 1. It also proves the lattice and sector assertions for every k ≥ 1 and the degree-two condition for every k ≥ 2.",
-        "revision": "47818547b7a7cc2bcc152ebd53a781148d8e2c3c",
-        "sha256": "ed746de1cd7f54cca84aec6632c9a324ee8fd90a6bf6acff38a9b66480ac33a6"
+        "prior_credit": "C. Dalfó, M. A. Fiol and M. A. Reyes posed Conjecture 2.4 and derived the determinant and step formulas on p. 10. The cited TrureTuring formalization by lexa-ms refutes the degree-two statement at $k = 1$. It also proves the lattice and sector assertions for every $k \\ge 1$ and the degree-two condition for every $k \\ge 2$.",
+        "revision": "fa484aca06e27591b83aca671fd394ea654ac752",
+        "sha256": "e98b91aff19ce545ac6c96a0f14614ea4804dca5c1cf7c1eba226c433a806c76"
       },
       "state": "preparing",
       "target_digest": "a9036cccc6472e5659d6b44e8db403456604753f2ee7da1212c69f57c47adb37"
