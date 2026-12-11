@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes k=1, at which both order presentations give 3. It includes every larger integer, with either parity.",
+      "clause": "positive-diameters-and-order",
+      "conclusion": "The first conjunct asserts the specific proposed order for every admitted k and fixes the modulus for the graph and the lattice map.",
+      "definitions": "The order helper is (k−1)(k+4)+(k+2), which expands to the quadratic in the paper when k is positive.",
+      "dependencies": "The order is defined in Target at line 10 and is the parameter of ZMod throughout the frozen statement.",
+      "hypotheses": "The guard 1 ≤ k legitimizes expanding the natural subtraction k−1 as integer subtraction and also makes the final quadratic nonnegative.",
+      "nonvacuity": "The quantified range contains k=1 and the order helper yields an actual positive modulus for each admitted k.",
+      "quantifiers": "The paper quantifies every integer k at least one. This is the range of the natural-number binder and guard in Lean.",
+      "scope_and_credit": "Dalfó, Fiol and Reyes specify this order in Conjecture 2.4. Their Conjecture 2.3 has a different order and even-only scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the vectors still exist, with first coordinates 3 and 2 and second coordinates 0 and 1. Both steps are residue 1 modulo 3.",
+      "clause": "generators-and-lattice-vectors",
+      "conclusion": "The wrapper fixes a as one and b as the residue of negative k minus four. The two integer vectors are (k+2,1−k) and (2,k).",
+      "definitions": "The sector wrapper fixes a=1 and uses stepB at modulus order k. The ordered integer pairs agree with the two displayed vectors.",
+      "dependencies": "The step coercion and negation take place in ZMod, while the vector definitions use integer casts for subtraction.",
+      "hypotheses": "Coordinates of the basis vectors lie in the integers. Step values are residues, using the representative convention in §2.",
+      "nonvacuity": "For each positive k these formulas produce concrete vectors and residues. The step collision at k=1 is meaningful in this modulus.",
+      "quantifiers": "The two vectors and both steps are specified for each positive k by the authors, with no independent choices of generators.",
+      "scope_and_credit": "The authors specify the vectors and steps on p. 10. Figure 7(b) confirms that the two ordered pairs are the same proposed translations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At radius zero, the nonnegative sum bound forces m=n=0 and only the zero residue is represented.",
+      "clause": "sector-distance",
+      "conclusion": "SectorReach expresses membership in the ball determined by the source distance. The three alternatives have signs ++, −+ and +−.",
+      "definitions": "A radius bound on the paper’s minimum is equivalent to a pair of nonnegative coefficients with m+n at most that radius in ZMod.",
+      "dependencies": "The wrapper in Target lines 15–18 uses this predicate from the zero basepoint. The source identity d(x,y)=d(0,y−x) supports that reduction.",
+      "hypotheses": "The three branches use the same modulus N and steps. Nonnegativity of both coefficients is enforced by their natural-number types.",
+      "nonvacuity": "The zero residue always has the witness m=n=0. With a=1 the source distance to every residue has a finite witness.",
+      "quantifiers": "The definition quantifies over natural m and n for a given radius and residue. Each witness uses at least one of the three listed sign choices.",
+      "scope_and_credit": "The three congruences and their translation rule are the definitions of Dalfó, Fiol and Reyes on pp. 4–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the signed determinant is 3, so the degree failure leaves the determinant condition meaningful.",
+      "clause": "determinant",
+      "conclusion": "The signed determinant is the positive order N, matching the area calculation on p. 10 for the column order displayed.",
+      "definitions": "The expression is u₁v₂−v₁u₂ with u and v the first and second columns. The paper displays the transposed array, which has the same determinant.",
+      "dependencies": "Target lines 20–22 specify the columns and line 37 asserts the order. The determinant clause has no additional assumptions.",
+      "hypotheses": "The columns have integer coordinates. The predicted order is a natural number cast to the integers for comparison.",
+      "nonvacuity": "The target requires an identity for specific columns and a specified modulus, and its positive value ensures full rank.",
+      "quantifiers": "The asserted determinant identity concerns the two indicated vectors for each positive value of k in the same construction.",
+      "scope_and_credit": "The determinant formula is written by the original authors immediately after Conjecture 2.4, within their lattice argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the kernel formulation still makes sense over ZMod 3, and the fixed boundary declaration records equality for those vectors.",
+      "clause": "lattice-kernel",
+      "conclusion": "The lattice identifies exactly the equal-label cells. Choosing one shortest sector cell for each residue gives a fundamental tile whose maximal representative length is the exact sector diameter.",
+      "definitions": "The kernel uses the map (x,y) ↦ x+yb mod N. The span uses both columns with unrestricted integer coefficients.",
+      "dependencies": "Target lines 24–33 define both sets. The positive determinant on lines 38–42 gives the lattice index and the first step one makes the label map onto.",
+      "hypotheses": "The fixed step a=1 makes the label map onto. With determinant N the span has the index appropriate for one copy of each residue.",
+      "nonvacuity": "The zero coordinate pair lies in both sets, and the surjective label map distinguishes N cosets for every positive k.",
+      "quantifiers": "Equality of the two sets means that every integer coordinate pair lies in the span exactly when its residue label vanishes.",
+      "scope_and_credit": "The original authors specify the two zero-label congruences. The kernel equality formalizes their translation interpretation and chosen order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal coverage is tested at k=1 as well, and the upstream boundary theorem records it at radius one.",
+      "clause": "sector-upper-bound",
+      "conclusion": "If all residues have such a representation, their maximal sector distance is no greater than k.",
+      "definitions": "The predicate sector k k z means z has a representation in one of the three permitted sectors of radius at most k.",
+      "dependencies": "Target lines 3–8 give the sector semantics and lines 15–18 fix the steps for this construction.",
+      "hypotheses": "The distance is bounded using the same order and steps as the lattice construction and the paper’s translation-invariant sector convention.",
+      "nonvacuity": "The residue type always contains zero and has positive finite order here. The statement also quantifies over its nonzero residues.",
+      "quantifiers": "The universal z binder ranges over every residue at the specified order, for each positive k.",
+      "scope_and_credit": "This clause is the upper half of the exact diameter claimed by Dalfó, Fiol and Reyes on p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1 the excluded radius is zero. The fixed upstream boundary declaration gives the residue 1 as the witness.",
+      "clause": "sector-lower-bound",
+      "conclusion": "Together with full coverage at radius k, the excluded residue has distance exactly k and the maximum is k.",
+      "definitions": "Negating sector excludes every admissible pair of coefficients at that radius, across all three sign branches.",
+      "dependencies": "This clause refers to the frozen sector helper and pairs with the universal coverage on the preceding line to assert exactness.",
+      "hypotheses": "Because k is positive, k−1 is an ordinary predecessor and reachability by that radius is equivalent to sector distance at most k−1.",
+      "nonvacuity": "A witness must be a residue in the same finite group and must lack a valid representation at the smaller radius.",
+      "quantifiers": "For each positive k the target requires at least one residue outside the radius-(k−1) ball, with a witness allowed to depend on k.",
+      "scope_and_credit": "The authors ask for exact diameter. The fixed Trureturing construction identifies the specific witness k as a later result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 both steps are nonzero in ZMod 3. Distinctness of the two outgoing destinations is a further condition.",
+      "clause": "nonzero-steps",
+      "conclusion": "The two inequalities guarantee that the prescribed arcs are from a vertex to a different vertex for each step.",
+      "definitions": "A residue is nonzero precisely when its canonical representative is in the source interval from 1 through N−1.",
+      "dependencies": "The nonzero tests use the order helper and stepB definition, with the first step built into the target as 1.",
+      "hypotheses": "The frozen modulus is positive and the step values are the fixed residues determined by the p. 10 formulas.",
+      "nonvacuity": "Each inequality applies to a concrete generator at positive order, including the generator given by residue one.",
+      "quantifiers": "For every positive k both prescribed generator residues must satisfy the paper’s step convention.",
+      "scope_and_credit": "The allowed nonzero representatives come from the original authors’ graph definition on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the source steps coincide modulo three, so the out-neighbour set has cardinality one. The diameter-one example on p. 9 instead uses order five and steps one and two.",
+      "clause": "two-out-neighbours",
+      "conclusion": "Cardinality two requires z+a and z+b to be distinct. This is the degree-two property asserted for the proposed TQ.",
+      "definitions": "Arcs form a set of ordered vertex pairs, so the destinations from a vertex form the two-element finset described in Lean.",
+      "dependencies": "The arc-set convention and P1 supply the degree obligation. Translation of residues also gives two incoming neighbours when the two steps are distinct.",
+      "hypotheses": "The source’s P1 and use of a generating set impose degree two. Both destinations use the fixed residues rather than formal labels.",
+      "nonvacuity": "The residue class zero is a vertex at every admitted k and can already witness failure of the required degree at k=1.",
+      "quantifiers": "For every positive k the out-neighbour condition applies at every vertex z of the specified cyclic group.",
+      "scope_and_credit": "The degree convention comes from Dalfó, Fiol and Reyes. The later fixed Trureturing refutation uses this precise conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe15b6f228796237c7e5a4d5ae5cbb5b9a2eb97edfd1b03c0eb031cfdf9462b4",
+  "repository": "lean4human/L4H-20261210-191258-4749-DalfoFiolReyesThreeQuarterConjecture24",
+  "reviewer_operation": "site-review-EUQhc0tQi4r48pZz36hBMNfyYTD4RCmC25OvbpLNHLs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both sentences of Conjecture 2.4 on p. 10 specify the same family for every positive integer k. The frozen manuscript and Target include the proposed order, two steps and lattice vectors, determinant, full translation kernel and both bounds giving exact sector diameter. The arc set on p. 3 and P1 on p. 4 require two distinct out-neighbours as well as the stated nonzero steps. The first step one yields P2 and makes every distance finite. Kernel equality and one shortest sector representative per residue give a fundamental tile with the stated periods. The separate even-diameter construction and maximality sentences on p. 9 belong to Conjecture 2.3.",
+  "source_digest": "e98b91aff19ce545ac6c96a0f14614ea4804dca5c1cf7c1eba226c433a806c76",
+  "target_id": "proposition"
+}

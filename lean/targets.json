@@ -24,6 +24,30 @@
           "value": "该猜想为每个正扇区直径指定一组显式格和步长，将周期铺砌与对应循环有向图的精确直径联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The guard includes k=1. At that value both step residues equal one modulo three, which preserves the radius and lattice statements and falsifies degree two.",
+        "correspondence": {
+          "conclusion": "The order and determinant are the specified N, the congruence kernel equals the column span, the sector diameter is exactly k, and the construction uses a two-out-neighbour digraph.",
+          "correspondence": "The order helper expands to the p. 10 polynomial for positive k. Full coverage at radius k and an omitted residue at its predecessor give the exact maximum. The fixed first step one gives surjectivity and P2.",
+          "definitions": "The source sign congruences on p. 4 give SectorReach. The label map and lattice index on pp. 6–7 give the kernel and integer span. The arc-set convention and P1 give two distinct outgoing destinations.",
+          "hypotheses": "The only hypothesis on the universally quantified input is k at least one. Nonzero generator residues and two distinct out-neighbours are obligations of the proposed construction.",
+          "reviewer": "site-review-EUQhc0tQi4r48pZz36hBMNfyYTD4RCmC25OvbpLNHLs",
+          "scope": "Both sentences of Conjecture 2.4 specify one construction at every positive diameter. On p. 9, Conjecture 2.3 independently asks for an even-diameter family and its optimality.",
+          "source_statement": "The source is C. Dalfó, M. A. Fiol and M. A. Reyes, arXiv:2609.33718v1, §2, Conjecture 2.4 on p. 10. Figure 7(b) on p. 14 identifies both vectors."
+        },
+        "dependencies": "The target uses Mathlib types for natural and integer arithmetic, residue classes, sets and finite sets. The fixed TrureTuring declaration belongs to the later disproof submission.",
+        "domains": "The modulus is a positive natural number, vertices and steps lie in ZMod N, sector lengths are nonnegative integers, and lattice coordinates and coefficients are integers.",
+        "evidence": {
+          "audit_sha256": "01ca391a0e70dbda8f6fe42d000f714a71b2557b5015c7f26f7e3fdac24b326a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe15b6f228796237c7e5a4d5ae5cbb5b9a2eb97edfd1b03c0eb031cfdf9462b4"
+        },
+        "nonvacuity": "Each positive k specifies an inhabited finite cyclic group. The first step is residue one, so the label map is onto and all sector distances have finite candidate lengths.",
+        "preparer": "site-publication-fa484aca06e27591b83aca671fd394ea654ac752",
+        "reviewer": "site-review-EUQhc0tQi4r48pZz36hBMNfyYTD4RCmC25OvbpLNHLs",
+        "source_sha256": "e98b91aff19ce545ac6c96a0f14614ea4804dca5c1cf7c1eba226c433a806c76",
+        "target_digest": "a9036cccc6472e5659d6b44e8db403456604753f2ee7da1212c69f57c47adb37"
+      },
       "source": {
         "authors": [
           "C. Dalfó",
@@ -36,7 +60,7 @@
         "revision": "fa484aca06e27591b83aca671fd394ea654ac752",
         "sha256": "e98b91aff19ce545ac6c96a0f14614ea4804dca5c1cf7c1eba226c433a806c76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9036cccc6472e5659d6b44e8db403456604753f2ee7da1212c69f57c47adb37"
     }
   }
